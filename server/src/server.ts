@@ -9,10 +9,10 @@ import cardRoute from './routes/cardRoute';
 import schoolRoute from './routes/schoolRoute';
 
 
-// 1. Cấu hình môi trường
+
 dotenv.config();
 
-// 2. Kết nối Database
+
 connectDB();
 
 const app = express();

@@ -7,7 +7,7 @@ export const register = async (req: Request, res: Response) => {
     try {
         const { username, password, fullName, email, phone } = req.body;
 
-        // Băm mật khẩu trước khi lưu
+        
         const hashedPassword = hashPassword(password);
 
         const newUser = new User({
@@ -39,17 +39,18 @@ export const login = async (req: Request, res: Response) => {
             return res.status(401).json({ message: "Mật khẩu không chính xác" });
         }
 
-        // 3. Tạo Cookie và trả về
-        // Lưu trữ thông tin định danh (ví dụ username) vào cookie
+       
         res.cookie('session_id', user.username, {
-            httpOnly: true, // Bảo mật: Client-side JS không đọc được
-            maxAge: 24 * 60 * 60 * 1000, // 1 ngày
+            httpOnly: true, 
+            maxAge: 24 * 60 * 60 * 1000, 
             sameSite: 'lax',
         });
 
         res.status(200).json({ 
             message: "Đăng nhập thành công",
-            user: { fullName: user.fullName, email: user.email } 
+            user: { fullName: user.fullName,
+                    email: user.email,
+                    username: user.username } 
         });
     } catch (error: any) {
         res.status(500).json({ error: error.message });

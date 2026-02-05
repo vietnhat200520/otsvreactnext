@@ -13,7 +13,7 @@ dotenv.config();
 
 const seedDB = async () => {
   try {
-    // 1. Kết nối Database từ biến môi trường trong .env
+   
     const mongoURI = process.env.MONGO_URI;
     if (!mongoURI) {
       console.error(' Lỗi: MONGO_URI chưa được định nghĩa trong file .env');
@@ -23,7 +23,7 @@ const seedDB = async () => {
     await mongoose.connect(mongoURI);
     console.log(' Đã kết nối MongoDB để thực hiện Seed...');
 
-    // 2. Hàm xử lý nạp dữ liệu chung cho các Model
+    
     const importData = async (model: any, jsonFileName: string) => {
       const filePath = path.join(__dirname, 'data', jsonFileName);
       
@@ -31,7 +31,7 @@ const seedDB = async () => {
         const rawData = fs.readFileSync(filePath, 'utf-8');
         const jsonData = JSON.parse(rawData);
         
-        // Xóa dữ liệu cũ để tránh trùng lặp dữ liệu mẫu
+      
         await model.deleteMany({}); 
         
         // Chèn dữ liệu mới vào collection

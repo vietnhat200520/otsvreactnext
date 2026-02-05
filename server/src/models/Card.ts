@@ -1,6 +1,6 @@
 import { Schema, model, Document } from 'mongoose';
 
-// 1. Định nghĩa Interface cho Lesson (Bài học)
+
 interface ILesson {
   id: string;
   order: string;
@@ -10,7 +10,7 @@ interface ILesson {
   progress: string;
 }
 
-// 2. Định nghĩa Interface cho Section (Chương/Phần)
+
 interface ISection {
   sectionId: string;
   title: string;
@@ -19,7 +19,7 @@ interface ISection {
   lessons: ILesson[];
 }
 
-// 3. Định nghĩa Interface chính cho Card (Khóa học)
+
 export interface ICard extends Document {
   id: number;
   slug: string;
